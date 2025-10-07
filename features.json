@@ -1,0 +1,5 @@
+{
+  "languages": { "JavaScript": 80, "Dockerfile": 20 },
+  "detectedFiles": ["package.json", "Dockerfile"],
+  "description": "A Node.js web app with Docker support and test automation."
+}

@@ -1,0 +1,7 @@
+{
+  "selected_template": "docker-build",
+  "confidence": "0.41",
+  "build_tool": "npm",
+  "test_command": "npm test",
+  "docker": true
+}
