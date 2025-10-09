@@ -1,7 +1,120 @@
 {
-  "selected_template": "docker-build",
-  "confidence": "0.41",
-  "build_tool": "npm",
-  "test_command": "npm test",
-  "docker": true
+  "project_type": "python",
+  "language": "py",
+  "package_manager": "pip",
+  "lint_command": "flake8 .",
+  "test_command": "python -m unittest",
+  "build_command": "python -m build || python setup.py sdist",
+  "artifact_path": "dist/",
+  "matrix": {
+    "python_versions": [
+      "3.8",
+      "3.9",
+      "3.10",
+      "3.11"
+    ]
+  },
+  "caching": {
+    "paths": [
+      "~/.cache/pip"
+    ],
+    "key": "pip-cache-${{ hashFiles('**/requirements.txt') }}"
+  },
+  "secrets_required": [
+    "PYPI_TOKEN",
+    "DOCKER_REGISTRY_TOKEN",
+    "VERCEL_TOKEN"
+  ],
+  "deployment": {
+    "enabled": true,
+    "provider": "vercel",
+    "config_file": "vercel.json",
+    "mode": "cli"
+  },
+  "container": {
+    "enabled": true,
+    "image": "ghcr.io/OWNER/REPO",
+    "registry": "ghcr.io",
+    "platforms": [
+      "linux/amd64"
+    ],
+    "cache": true,
+    "tags": [
+      "latest",
+      "sha"
+    ],
+    "provenance": true,
+    "sbom": true,
+    "sign": false
+  },
+  "triggers": {
+    "branches": [
+      "main"
+    ],
+    "push": true,
+    "pull_request": true,
+    "release_on_tag": true
+  },
+  "paths_filters": {
+    "backend": [
+      "**/*.py",
+      "requirements.txt"
+    ],
+    "docker": [
+      "Dockerfile",
+      ".dockerignore"
+    ]
+  },
+  "_classifier": {
+    "rules": [
+      {
+        "label": "python",
+        "confidence": 0.98,
+        "reason": "requirements.txt present"
+      },
+      {
+        "label": "docker",
+        "confidence": 0.9,
+        "reason": "Dockerfile present"
+      },
+      {
+        "label": "python",
+        "confidence": 0.9,
+        "reason": "Flask framework detected"
+      },
+      {
+        "label": "python",
+        "confidence": 0.6,
+        "reason": "dominant language Python"
+      }
+    ],
+    "hf": {
+      "model": "facebook/bart-large-mnli",
+      "labels": [],
+      "scores": [],
+      "raw": {
+        "error": "getaddrinfo ENOTFOUND api-inference.huggingface.co"
+      }
+    },
+    "merged": [
+      {
+        "label": "python",
+        "rule": 0.98,
+        "hf": 0,
+        "combined": 0.735,
+        "reasons": []
+      },
+      {
+        "label": "docker",
+        "rule": 0.9,
+        "hf": 0,
+        "combined": 0.675,
+        "reasons": []
+      }
+    ],
+    "chosen": [
+      "python",
+      "docker"
+    ]
+  }
 }

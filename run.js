@@ -1,54 +1,41 @@
-import axios from "axios";
-import dotenv from "dotenv";
-import fs from "fs";
+// run.js
+import fs from "fs/promises";
+import { runRuleDetector } from "./utils/ruleDetector.js";
+import { classifyZeroShot } from "./utils/hfclassifier.js";
+import { mergeRuleAndHF, chooseTemplates } from "./utils/mergeUtils.js";
+import { adaptiveExtract } from "./utils/paramExtractor.js";
 
-dotenv.config();
-
-const HF_TOKEN = process.env.HF_TOKEN;
-const HF_MODEL = "facebook/bart-large-mnli"; // Zero-shot model
-
-async function classifyRepo() {
-  // Step 1: Read input features.json
-  const features = JSON.parse(fs.readFileSync("features.json", "utf-8"));
-
-  const labels = ["node-ci", "python-ci", "docker-build", "java-maven-ci"];
-
+async function main() {
   try {
-    // Step 2: Send to Hugging Face
-    const response = await axios.post(
-      `https://api-inference.huggingface.co/models/${HF_MODEL}`,
-      {
-        inputs: `Repo description: ${features.description}\nDetected files: ${features.detectedFiles.join(", ")}`,
-        parameters: { candidate_labels: labels }
-      },
-      { headers: { Authorization: `Bearer ${HF_TOKEN}` } }
-    );
+    const raw = await fs.readFile("./features.json", "utf8");
+    const features = JSON.parse(raw);
 
-    // Step 3: Parse result
-    const result = response.data;
-    const topLabel = result.labels[0];
+    console.log("1) Rule detection...");
+    const { candidates, summary } = runRuleDetector(features);
+    console.log("  rule candidates:", candidates.slice(0,5));
 
-    console.log("\n=== Hugging Face Zero-Shot Classification ===");
-    result.labels.forEach((label, i) =>
-      console.log(`${label}: ${result.scores[i].toFixed(2)}`)
-    );
+    console.log("2) HF zero-shot (disambiguation) ...");
+    const candidateLabels = Array.from(new Set([...candidates.map(c=>c.label), "node","python","java","docker","terraform","monorepo","generic"]));
+    const hfResult = await classifyZeroShot(summary, candidateLabels, { multi_label: true });
+    console.log("  hf labels:", hfResult.labels?.slice(0,10) || []);
 
-    // Step 4: Generate values.json (parameter extraction)
-    const values = {
-      selected_template: topLabel,
-      confidence: result.scores[0].toFixed(2),
-      build_tool: features.detectedFiles.includes("package.json")
-        ? "npm"
-        : "unknown",
-      test_command: "npm test",
-      docker: features.detectedFiles.includes("Dockerfile")
-    };
+    console.log("3) Merge signals...");
+    const mergedObj = mergeRuleAndHF(candidates, hfResult);
+    const chosen = chooseTemplates(mergedObj.merged, 0.50);
+    console.log("  chosen templates:", chosen);
 
-    fs.writeFileSync("values.json", JSON.stringify(values, null, 2));
-    console.log("\n✅ Generated values.json successfully!");
+    console.log("4) Adaptive extraction (LLM with fallback) ...");
+    const values = await adaptiveExtract(features, { merged: mergedObj.merged, chosen });
+
+    // attach classifier metadata for transparency
+    values._classifier = { rules: candidates, hf: hfResult, merged: mergedObj.merged, chosen };
+
+    await fs.writeFile("./values.json", JSON.stringify(values, null, 2), "utf8");
+    console.log("✅ values.json generated.");
+    console.log("Preview:", { project_type: values.project_type, language: values.language, package_manager: values.package_manager });
   } catch (err) {
-    console.error("❌ Error:", err.response?.data || err.message);
+    console.error("Run error:", err);
   }
 }
 
-classifyRepo();
+main();
