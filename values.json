@@ -21,30 +21,25 @@
     "key": "pip-cache-${{ hashFiles('**/requirements.txt') }}"
   },
   "secrets_required": [
-    "PYPI_TOKEN",
-    "DOCKER_REGISTRY_TOKEN",
-    "VERCEL_TOKEN"
+    "PYPI_TOKEN"
   ],
   "deployment": {
-    "enabled": true,
-    "provider": "vercel",
-    "config_file": "vercel.json",
-    "mode": "cli"
+    "enabled": false,
+    "provider": "",
+    "config_file": "",
+    "mode": ""
   },
   "container": {
-    "enabled": true,
-    "image": "ghcr.io/OWNER/REPO",
-    "registry": "ghcr.io",
+    "enabled": false,
+    "image": "",
+    "registry": "",
     "platforms": [
       "linux/amd64"
     ],
-    "cache": true,
-    "tags": [
-      "latest",
-      "sha"
-    ],
-    "provenance": true,
-    "sbom": true,
+    "cache": false,
+    "tags": [],
+    "provenance": false,
+    "sbom": false,
     "sign": false
   },
   "triggers": {
@@ -69,52 +64,105 @@
     "rules": [
       {
         "label": "python",
-        "confidence": 0.98,
-        "reason": "requirements.txt present"
-      },
-      {
-        "label": "docker",
-        "confidence": 0.9,
-        "reason": "Dockerfile present"
-      },
-      {
-        "label": "python",
-        "confidence": 0.9,
-        "reason": "Flask framework detected"
-      },
-      {
-        "label": "python",
         "confidence": 0.6,
         "reason": "dominant language Python"
       }
     ],
     "hf": {
       "model": "facebook/bart-large-mnli",
-      "labels": [],
-      "scores": [],
+      "labels": [
+        "python",
+        "generic",
+        "terraform",
+        "monorepo",
+        "node",
+        "docker",
+        "java"
+      ],
+      "scores": [
+        0.9894428253173828,
+        0.012456502765417099,
+        0.011198262684047222,
+        0.009441240690648556,
+        0.007928955368697643,
+        0.005303353536874056,
+        0.00023470111773349345
+      ],
       "raw": {
-        "error": "getaddrinfo ENOTFOUND api-inference.huggingface.co"
+        "sequence": "Countdown timer using python\nTop languages: {\"Python\":\"100.00\"}\nFrameworks: \nFiles: ",
+        "labels": [
+          "python",
+          "generic",
+          "terraform",
+          "monorepo",
+          "node",
+          "docker",
+          "java"
+        ],
+        "scores": [
+          0.9894428253173828,
+          0.012456502765417099,
+          0.011198262684047222,
+          0.009441240690648556,
+          0.007928955368697643,
+          0.005303353536874056,
+          0.00023470111773349345
+        ]
       }
     },
     "merged": [
       {
         "label": "python",
-        "rule": 0.98,
-        "hf": 0,
-        "combined": 0.735,
+        "rule": 0.6,
+        "hf": 0.9894428253173828,
+        "combined": 0.8141935539245606,
+        "reasons": []
+      },
+      {
+        "label": "generic",
+        "rule": 0,
+        "hf": 0.012456502765417099,
+        "combined": 0.006851076520979405,
+        "reasons": []
+      },
+      {
+        "label": "terraform",
+        "rule": 0,
+        "hf": 0.011198262684047222,
+        "combined": 0.0061590444762259725,
+        "reasons": []
+      },
+      {
+        "label": "monorepo",
+        "rule": 0,
+        "hf": 0.009441240690648556,
+        "combined": 0.005192682379856706,
+        "reasons": []
+      },
+      {
+        "label": "node",
+        "rule": 0,
+        "hf": 0.007928955368697643,
+        "combined": 0.0043609254527837045,
         "reasons": []
       },
       {
         "label": "docker",
-        "rule": 0.9,
-        "hf": 0,
-        "combined": 0.675,
+        "rule": 0,
+        "hf": 0.005303353536874056,
+        "combined": 0.002916844445280731,
+        "reasons": []
+      },
+      {
+        "label": "java",
+        "rule": 0,
+        "hf": 0.00023470111773349345,
+        "combined": 0.0001290856147534214,
         "reasons": []
       }
     ],
     "chosen": [
-      "python",
-      "docker"
+      "python"
     ]
   }
 }
