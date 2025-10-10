@@ -1,28 +1,14 @@
 {
-  "project_type": "python",
-  "language": "py",
-  "package_manager": "pip",
-  "lint_command": "flake8 .",
-  "test_command": "python -m unittest",
-  "build_command": "python -m build || python setup.py sdist",
-  "artifact_path": "dist/",
-  "matrix": {
-    "python_versions": [
-      "3.8",
-      "3.9",
-      "3.10",
-      "3.11"
-    ]
-  },
-  "caching": {
-    "paths": [
-      "~/.cache/pip"
-    ],
-    "key": "pip-cache-${{ hashFiles('**/requirements.txt') }}"
-  },
-  "secrets_required": [
-    "PYPI_TOKEN"
-  ],
+  "project_type": "java",
+  "language": "java",
+  "package_manager": null,
+  "lint_command": "",
+  "test_command": "",
+  "build_command": "javac -d out $(find src -name '*.java' 2>/dev/null)",
+  "artifact_path": "",
+  "matrix": {},
+  "caching": {},
+  "secrets_required": [],
   "deployment": {
     "enabled": false,
     "provider": "",
@@ -50,119 +36,47 @@
     "pull_request": true,
     "release_on_tag": true
   },
-  "paths_filters": {
-    "backend": [
-      "**/*.py",
-      "requirements.txt"
-    ],
-    "docker": [
-      "Dockerfile",
-      ".dockerignore"
-    ]
-  },
+  "paths_filters": {},
   "_classifier": {
-    "rules": [
-      {
-        "label": "python",
-        "confidence": 0.6,
-        "reason": "dominant language Python"
-      }
-    ],
+    "rules": [],
     "hf": {
       "model": "facebook/bart-large-mnli",
-      "labels": [
-        "python",
-        "generic",
-        "terraform",
-        "monorepo",
-        "node",
-        "docker",
-        "java"
-      ],
-      "scores": [
-        0.9894428253173828,
-        0.012456502765417099,
-        0.011198262684047222,
-        0.009441240690648556,
-        0.007928955368697643,
-        0.005303353536874056,
-        0.00023470111773349345
-      ],
-      "raw": {
-        "sequence": "Countdown timer using python\nTop languages: {\"Python\":\"100.00\"}\nFrameworks: \nFiles: ",
-        "labels": [
-          "python",
-          "generic",
-          "terraform",
-          "monorepo",
-          "node",
-          "docker",
-          "java"
-        ],
-        "scores": [
-          0.9894428253173828,
-          0.012456502765417099,
-          0.011198262684047222,
-          0.009441240690648556,
-          0.007928955368697643,
-          0.005303353536874056,
-          0.00023470111773349345
-        ]
-      }
+      "labels": [],
+      "scores": [],
+      "raw": [
+        {
+          "label": "java",
+          "score": 0.8066233992576599
+        },
+        {
+          "label": "node",
+          "score": 0.12810251116752625
+        },
+        {
+          "label": "docker",
+          "score": 0.06142539530992508
+        },
+        {
+          "label": "monorepo",
+          "score": 0.04170263931155205
+        },
+        {
+          "label": "generic",
+          "score": 0.03479030728340149
+        },
+        {
+          "label": "python",
+          "score": 0.01894420012831688
+        },
+        {
+          "label": "terraform",
+          "score": 0.0170948076993227
+        }
+      ]
     },
-    "merged": [
-      {
-        "label": "python",
-        "rule": 0.6,
-        "hf": 0.9894428253173828,
-        "combined": 0.8141935539245606,
-        "reasons": []
-      },
-      {
-        "label": "generic",
-        "rule": 0,
-        "hf": 0.012456502765417099,
-        "combined": 0.006851076520979405,
-        "reasons": []
-      },
-      {
-        "label": "terraform",
-        "rule": 0,
-        "hf": 0.011198262684047222,
-        "combined": 0.0061590444762259725,
-        "reasons": []
-      },
-      {
-        "label": "monorepo",
-        "rule": 0,
-        "hf": 0.009441240690648556,
-        "combined": 0.005192682379856706,
-        "reasons": []
-      },
-      {
-        "label": "node",
-        "rule": 0,
-        "hf": 0.007928955368697643,
-        "combined": 0.0043609254527837045,
-        "reasons": []
-      },
-      {
-        "label": "docker",
-        "rule": 0,
-        "hf": 0.005303353536874056,
-        "combined": 0.002916844445280731,
-        "reasons": []
-      },
-      {
-        "label": "java",
-        "rule": 0,
-        "hf": 0.00023470111773349345,
-        "combined": 0.0001290856147534214,
-        "reasons": []
-      }
-    ],
+    "merged": [],
     "chosen": [
-      "python"
+      "generic"
     ]
   }
 }
