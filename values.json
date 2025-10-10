@@ -1,12 +1,18 @@
 {
-  "project_type": "java",
-  "language": "java",
-  "package_manager": null,
-  "lint_command": "",
-  "test_command": "",
-  "build_command": "javac -d out $(find src -name '*.java' 2>/dev/null)",
-  "artifact_path": "",
-  "matrix": {},
+  "project_type": "node",
+  "language": "js",
+  "package_manager": "npm",
+  "lint_command": "npm run lint || echo 'No lint script'",
+  "test_command": "npm test || echo 'No tests found'",
+  "build_command": "npm run build || echo 'No build script'",
+  "artifact_path": "dist/",
+  "matrix": {
+    "node_versions": [
+      "16.x",
+      "18.x",
+      "20.x"
+    ]
+  },
   "caching": {},
   "secrets_required": [],
   "deployment": {
@@ -37,46 +43,129 @@
     "release_on_tag": true
   },
   "paths_filters": {},
+  "node_version": "18.x",
   "_classifier": {
-    "rules": [],
+    "rules": [
+      {
+        "label": "node",
+        "confidence": 0.9,
+        "reason": "Express framework"
+      },
+      {
+        "label": "node",
+        "confidence": 0.8,
+        "reason": "dominant language JavaScript"
+      },
+      {
+        "label": "java",
+        "confidence": 0.8,
+        "reason": "dominant language JavaScript"
+      }
+    ],
     "hf": {
       "model": "facebook/bart-large-mnli",
-      "labels": [],
-      "scores": [],
+      "labels": [
+        "node",
+        "monorepo",
+        "terraform",
+        "docker",
+        "generic",
+        "python",
+        "java"
+      ],
+      "scores": [
+        0.22790110111236572,
+        0.1251414269208908,
+        0.12463237345218658,
+        0.0306374691426754,
+        0.016662538051605225,
+        0.004501683171838522,
+        0.0018603202188387513
+      ],
       "raw": [
         {
-          "label": "java",
-          "score": 0.8066233992576599
-        },
-        {
           "label": "node",
-          "score": 0.12810251116752625
-        },
-        {
-          "label": "docker",
-          "score": 0.06142539530992508
+          "score": 0.22790110111236572
         },
         {
           "label": "monorepo",
-          "score": 0.04170263931155205
-        },
-        {
-          "label": "generic",
-          "score": 0.03479030728340149
-        },
-        {
-          "label": "python",
-          "score": 0.01894420012831688
+          "score": 0.1251414269208908
         },
         {
           "label": "terraform",
-          "score": 0.0170948076993227
+          "score": 0.12463237345218658
+        },
+        {
+          "label": "docker",
+          "score": 0.0306374691426754
+        },
+        {
+          "label": "generic",
+          "score": 0.016662538051605225
+        },
+        {
+          "label": "python",
+          "score": 0.004501683171838522
+        },
+        {
+          "label": "java",
+          "score": 0.0018603202188387513
         }
       ]
     },
-    "merged": [],
+    "merged": [
+      {
+        "label": "node",
+        "rule": 0.9,
+        "hf": 0.22790110111236572,
+        "combined": 0.7319752752780915,
+        "reasons": []
+      },
+      {
+        "label": "java",
+        "rule": 0.8,
+        "hf": 0.0018603202188387513,
+        "combined": 0.36102317612036133,
+        "reasons": []
+      },
+      {
+        "label": "monorepo",
+        "rule": 0,
+        "hf": 0.1251414269208908,
+        "combined": 0.06882778480648995,
+        "reasons": []
+      },
+      {
+        "label": "terraform",
+        "rule": 0,
+        "hf": 0.12463237345218658,
+        "combined": 0.06854780539870263,
+        "reasons": []
+      },
+      {
+        "label": "docker",
+        "rule": 0,
+        "hf": 0.0306374691426754,
+        "combined": 0.01685060802847147,
+        "reasons": []
+      },
+      {
+        "label": "generic",
+        "rule": 0,
+        "hf": 0.016662538051605225,
+        "combined": 0.009164395928382875,
+        "reasons": []
+      },
+      {
+        "label": "python",
+        "rule": 0,
+        "hf": 0.004501683171838522,
+        "combined": 0.0024759257445111874,
+        "reasons": []
+      }
+    ],
     "chosen": [
-      "generic"
+      "node"
     ]
   }
 }
